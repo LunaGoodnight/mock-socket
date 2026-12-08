@@ -1,0 +1,24 @@
+name: Build VPS image
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build Linux image
+        run: >
+          docker build --platform linux/amd64
+          --tag mock-socket-mock-socket:latest .
+      - name: Save image
+        run: docker save mock-socket-mock-socket:latest | gzip -1 > mock-socket-mock-socket.tar.gz
+      - uses: actions/upload-artifact@v6
+        with:
+          name: mock-socket-mock-socket
+          path: mock-socket-mock-socket.tar.gz
+          compression-level: 0
+          retention-days: 1
