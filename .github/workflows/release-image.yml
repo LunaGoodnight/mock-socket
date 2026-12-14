@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       IMAGE: ghcr.io/lunagoodnight/mock-socket:${{ github.sha }}
+      IMAGE_LATEST: ghcr.io/lunagoodnight/mock-socket:latest
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,7 +31,9 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ${{ env.IMAGE }}
+          tags: |
+            ${{ env.IMAGE }}
+            ${{ env.IMAGE_LATEST }}
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
       - name: Prepare manual deployment artifact
         if: github.event_name == 'workflow_dispatch'

@@ -1,6 +1,6 @@
 services:
   mock-socket:
-    build: .
+    image: mock-socket-mock-socket:latest  # Pull the GitHub Actions-built image. Never build on the VPS.
     ports:
       - "127.0.0.1:1024:1024"
     environment:
